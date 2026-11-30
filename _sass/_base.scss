@@ -1417,3 +1417,48 @@ figure.cover {
     color: #23212d !important;
   }
 }
+
+// Social icons under the profile picture (single-page layout)
+
+.profile-social {
+  margin-top: 0.75rem;
+
+  .contact-icons {
+    font-size: 1.8rem;
+    line-height: 1;
+
+    a {
+      margin: 0 0.2rem;
+
+      img,
+      svg {
+        width: 1.8rem;
+        height: 1.8rem;
+        margin-bottom: 0;
+      }
+
+      &:hover i::before {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+}
+
+// Education / internship timeline tables on the about page
+
+.timeline-table {
+  margin-bottom: 2rem;
+
+  th {
+    width: 22%;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding-left: 0;
+    border: none;
+  }
+}

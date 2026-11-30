@@ -1,3 +1,31 @@
+@article{zhu2026rirope,
+  abbr={arXiv},
+  title={Native Position Reindexing for Sparse Attention},
+  author={Lei Zhu* and Zexuan Qiu* and Zhiwei Li* and Zhongwei Wan and Tong Che and Huayang Li and Tian Liang and Hao Gu and Zhijiang Guo and Irwin King and Leo Liang},
+  journal={arXiv preprint arXiv:2611.37952},
+  year={2026},
+  html={https://arxiv.org/abs/2611.37952},
+  code={https://github.com/Tencent-Hunyuan/RiRoPE},
+  selected={true},
+  preview={riRoPE.png},
+  annotation={* denotes equal contribution.},
+  abstract={Sparse attention typically inherits positional encodings designed for dense attention, despite changing the context available to each query. Sparse attention bounds the number of attended keys, but these encodings can retain large original-sequence distances that are poorly covered or unseen during training. We argue that positional distances should instead be co-designed with sparse attention to improve long-context modeling by allowing long-range interactions to share positional representations with short-range ones. To realize this co-design, we make position reindexing native to sparse-attention training: each query's selected tokens receive consecutive positions in their original order during both training and inference, ignoring the gaps left by unselected tokens. Reindexing limits relative positional distances to the attention budget rather than the full sequence length. Unlike inference-time reindexing in StreamingLLM, native training lets the model adapt to these reassigned, query-dependent positions rather than merely tolerate them. Applying this indexing rule to the commonly used rotary position encoding (RoPE) yields ReIndexing RoPE (RiRoPE). However, a technical challenge is that query-dependent rotations hinder reuse of rotated keys, erasing the efficiency gains of sparse attention in naive training implementations. We address this challenge with structure-aware rotation reuse and fused kernels that preserve tensor-core matrix multiplication without materializing per-pair rotated keys. With matched OLMo-3-7B continued pretraining, RiRoPE outperforms a sparse-attention baseline using RoPE with YaRN at 64K by 6.14 RULER points (74.10 to 80.24) and 4.40 HELMET points (42.97 to 47.37). At 512K, eight times the training length, it retains approximately 90% of its 64K RULER score without further training or positional retuning. Native training also outperforms inference-only switching by 21.24 RULER points at 256K. Our work motivates a shift from inheriting positional encodings to co-designing them with sparse attention, reframing sparsity as not merely a computational constraint but an opportunity for better long-context modeling.}
+}
+
+@article{li2026sas,
+  abbr={NeurIPS},
+  title={SAS: Simple Attention Sparsification via End-to-End Optimization of Context Ranking},
+  author={Zhiwei Li* and Lei Zhu* and Hao Gu and Xiang Hu and Yan Wang and Haitao Mi and Sirui Han and Leo Liang and Zhijiang Guo},
+  journal={NeurIPS},
+  year={2026},
+  html={https://arxiv.org/abs/2609.13141},
+  code={https://github.com/Tencent-Hunyuan/Simple-Attention-Sparsification},
+  selected={true},
+  preview={sas.png},
+  annotation={* denotes equal contribution.},
+  abstract={Post-training attention sparsification reduces the quadratic cumulative attention cost of pretrained Transformers by selecting a small set of context units (tokens or blocks) for each query. Existing trainable methods usually rely on a lightweight selector to score context units followed by a hard Top-K selection, which blocks gradients from the language modeling loss. As a result, these methods commonly resort to distilling layer-wise dense attention distributions. While this approach encourages the selector to rank context units according to dense attention weights in the original model, such a ranking is not directly aligned with their impact on the model's final predictions under a fixed attention budget, which can waste the limited attention budget on less useful units. To address this ranking misalignment, we propose Simple Attention Sparsification (SAS), a gated sparse attention mechanism that optimizes context ranking end-to-end with the language modeling loss. The key idea is to inject the selector's continuous scores into the attention logits during training, allowing the language modeling loss to update the selector through standard backpropagation. We identify several choices that are crucial to make this simple design work well in practice: placing the gate inside the attention softmax in log form, using normalized softmax gates to calibrate historical context against the always-retained current block, and preserving continuous selector scores so the model learns relative priorities rather than only hard selections. To support long-sequence training, we implement a memory-efficient Triton kernel that integrates our method into FlashAttention-style computation. Across reasoning, long-context understanding, and agentic tasks, SAS consistently outperforms trainable sparse attention baselines across attention budgets, with especially large gains under tight budgets, demonstrating more effective context ranking for downstream tasks.}
+}
+
 @article{li202512surveyreasoning,
   abbr={TPAMI},
   title={From System 1 to System 2: A Survey of Reasoning Large Language Models},
@@ -6,7 +34,7 @@
   year={2025},
   html={https://arxiv.org/abs/2502.17419},
   code={https://github.com/zzli2022/Awesome-System2-Reasoning-LLM},
-  selected={true},
+  selected={false},
   preview={timeline_update2.png},
   abstract={Achieving human-level intelligence requires refining the transition from the fast, intuitive System 1 to the slower, more deliberate System 2 reasoning. While System 1 excels in quick, heuristic decisions, System 2 relies on logical reasoning for more accurate judgments and reduced biases. Foundational Large Language Models (LLMs) excel at fast decision-making but lack the depth for complex reasoning, as they have not yet fully embraced the step-by-step analysis characteristic of true System 2 thinking. Recently, reasoning LLMs like OpenAI's o1/o3 and DeepSeek's R1 have demonstrated expert-level performance in fields such as mathematics and coding, closely mimicking the deliberate reasoning of System 2 and showcasing human-like cognitive abilities. This survey begins with a brief overview of the progress in foundational LLMs and the early development of System 2 technologies, exploring how their combination has paved the way for reasoning LLMs. Next, we discuss how to construct reasoning LLMs, analyzing their features, the core methods enabling advanced reasoning, and the evolution of various reasoning LLMs. Additionally, we provide an overview of reasoning benchmarks, offering an in-depth comparison of the performance of representative reasoning LLMs. Finally, we explore promising directions for advancing reasoning LLMs and maintain a real-time GitHub Repository to track the latest developments. We hope this survey will serve as a valuable resource to inspire innovation and drive progress in this rapidly evolving field.}
 }
@@ -81,7 +109,7 @@
   year={2024},
   html={https://openreview.net/pdf?id=vvpewjtnvm},
   code={https://github.com/digbangbang/LPT-FL},
-  selected={true},
+  selected={false},
   preview={lpt-fl.png},
   annotation={* denotes equal contribution.},
   abstract={Federated Learning (FL) is a prevalent machine learning paradigm designed to address challenges posed by heterogeneous client data while preserving data privacy. Unlike distributed training, it typically orchestrates resource-constrained edge devices to communicate via a low-bandwidth communication network with a central server. This urges the development of more computation and communication efficient training algorithms. In this paper, we propose an efficient FL paradigm, where the local models in the clients are trained with low-precision operations and communicated with the server in low precision format, while only the model aggregation in the server is performed with high-precision computation. We surprisingly find that high precision models can be recovered from the low precision local models with proper aggregation in the server. In this way, both the workload in the client-side and the communication cost can be significantly reduced. We theoretically show that our proposed paradigm can converge to the optimal solution as the training goes on, which demonstrates that low precision local training is enough for FL. Our paradigm can be integrated with existing FL algorithms flexibly. Experiments across extensive benchmarks are conducted to showcase the effectiveness of our proposed method. Notably, the models trained by our method with the precision as low as 8 bits are comparable to those from the full precision training. As a by-product, we show that low precision local training can relieve the over-fitting issue in local training, which under heterogeneous client data can cause the client models drift further away from each other and lead to the failure in model aggregation. Code is released at https://github.com/digbangbang/LPT-FL.}

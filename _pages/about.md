@@ -2,20 +2,40 @@
 layout: about
 title: about
 permalink: /
-subtitle:  zli404 [AT] connect.hkust-gz.edu.cn
+subtitle: zli404 [AT] connect.hkust-gz.edu.cn
 
 profile:
   align: right
   image: photo2.jpg
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>The Great Wall at Badaling, 2024.</p>
+  cv_pdf: CV.pdf
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: true # includes social icons under the profile picture
+
+education:
+  - year: 2025 - Present
+    degree: Ph.D.
+    institution: The Hong Kong University of Science and Technology (Guangzhou)
+  - year: 2023 - 2025
+    degree: M.Sc.
+    institution: Fudan University
+  - year: 2019 - 2023
+    degree: B.Sc.
+    institution: Shanghai University of Finance and Economics
+
+internships:
+  - year: 2026 - Present
+    role: Research Intern
+    organization: Tencent Hunyuan
+    note: Model architecture
+  - year: 2024
+    role: Research Intern
+    organization: Meituan
+    note: Multimodal LLM
 
 announcements:
-  enabled: true # includes a list of news items
+  enabled: false # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -25,14 +45,8 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Hello, I'm Zhiwei Li (李志伟). I'm currently pursuing my Ph.D at the [Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/), supervised by Prof. [Zhijiang Guo](https://cartus.github.io/). I previously completed my M.Sc. in [School of Data Science](https://sds.fudan.edu.cn/) at [Fudan University](https://www.fudan.edu.cn/), where I was advised by Prof. [Weizhong Zhang](https://weizhonz.github.io/). Before that, I earned my B.Sc. in [School of Statistics and Data Science](https://ssm.sufe.edu.cn/) from [Shanghai University of Finance and Economics](https://www.sufe.edu.cn/) in Summer 2023.
+Hello, I'm Zhiwei Li (李志伟). I'm a Ph.D. student at the [Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/), supervised by Prof. [Zhijiang Guo](https://cartus.github.io/). I received my M.Sc. from [Fudan University](https://www.fudan.edu.cn/) and my B.Sc. from [Shanghai University of Finance and Economics](https://www.sufe.edu.cn/).
 
-My current research is centered on **Reasoning of Large Language Models**, especially in multimodal LLMs, reinforcement learning, and multi-turn agents. I previously conducted research on model compression and acceleration, including LLM pruning, low-precision training, and diffusion model accelerated sampling.
+My research is on the **architecture** of large language models, with a focus on long context. Attention cost grows with everything a model has already read, so I study how a model can learn for itself which context is worth attending to, and how positional encoding should be redesigned once attention becomes sparse. The goal is a model that reads a small fraction of its context and gives up nothing for it. Previously, I worked on model compression.
 
-For a complete overview of my research and experience, please refer to my resume: [CV](https://digbangbang.github.io/assets/pdf/CV.pdf).
-
-<!-- My current research focuses on **Model Compression & Acceleration**. I am quite interested in research areas about: 
-
-- Compression / Fine-tuning on Large Language Model
-- Accelerated sampling for Generative Model
-- Reasoning capabilities enhancing on Multimodal Large Language Model -->
+I am always happy to discuss research or collaborations, so feel free to reach out by email.
