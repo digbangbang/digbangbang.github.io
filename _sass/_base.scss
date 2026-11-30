@@ -1447,18 +1447,25 @@ figure.cover {
 // Education / internship timeline tables on the about page
 
 .timeline-table {
+  // fixed layout keeps the date column identical across separate tables
+  table-layout: fixed;
   margin-bottom: 2rem;
 
   th {
-    width: 22%;
+    width: 11rem;
     font-weight: 500;
     color: var(--global-text-color-light);
-    white-space: nowrap;
   }
 
   th,
   td {
     padding-left: 0;
     border: none;
+  }
+
+  @media (max-width: 576px) {
+    th {
+      width: 7rem;
+    }
   }
 }
