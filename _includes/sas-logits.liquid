@@ -1,0 +1,50 @@
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+<figure class="sas-plot" id="logits" aria-labelledby="logits-caption">
+  <div class="plot-tools">
+    <div class="plot-subhead">{% if zh %}第 25 层{% else %}Layer 25{% endif %}</div>
+    <div class="plot-key">
+      <span class="key-raw">{% if zh %}原始分数{% else %}Raw{% endif %}</span>
+      <span class="key-sas">Softmax</span>
+      <span class="key-reference">Sigmoid</span>
+    </div>
+  </div>
+  {% assign methods = 'raw,softmax,sigmoid' | split: ',' %}
+  {% for checkpoint in site.data.sas.logits %}
+    <div class="density-row">
+      <div class="row-label">
+        {% if forloop.last %}1 epoch{% elsif zh %}{{ checkpoint.step }} 步{% else %}Step {{ checkpoint.step }}{% endif %}
+      </div>
+      <div class="density-axis">
+        <svg viewBox="0 0 1100 400" preserveAspectRatio="none" role="img"
+          aria-label="{% if zh %}训练至 {{ checkpoint.step }}，三种方法的 selector 分数分布{% else %}Selector logit distributions at {{ checkpoint.step }}{% endif %}">
+          {% for method in methods %}
+            {% assign hist = checkpoint[method] %}
+            {% assign x = hist[0] | plus: 1 | times: 100 | round: 3 %}
+            {% assign width = hist[1] | times: 100 | round: 4 %}
+            <path class="density-{{ method }}" d="M{{ x }} 400{% for height in hist[2] %} V{{ height | times: -100 | plus: 400 | round: 2 }}h{{ width }}{% endfor %} V400"></path>
+          {% endfor %}
+        </svg>
+        {% if forloop.last %}
+          {% comment %}Means computed from the bin centers. Positions use the shared logit range [-1, 10].{% endcomment %}
+          <div class="density-means" aria-hidden="true">
+            <span class="key-raw" style="left:8.9%">−0.02</span>
+            <span class="key-sas" style="left:30.55%">2.36</span>
+            <span class="key-reference" style="left:88.45%">8.73</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  <div class="density-row">
+    <div></div>
+    <div class="density-scale">
+      <div class="tick-labels"><i>0</i><i>2</i><i>4</i><i>6</i><i>8</i><i>10</i></div>
+      <div>{% if zh %}归一化前的 selector 分数{% else %}Selector logit before normalization{% endif %}</div>
+    </div>
+  </div>
+  <figcaption id="logits-caption">
+    {% if zh %}<b>图 3</b> Qwen3-4B 第 25 层。每行对应一个训练时点，所有分布共用密度刻度。末行标出分数均值的估计值。按<a href="https://arxiv.org/html/2609.13141v1#S4.F3">论文图 3</a> 的原始直方图分箱重绘。
+    {% else %}<b>Fig. 3</b> Qwen3-4B, layer 25. All checkpoints share a density scale. The last row labels the means estimated from the histogram bins in <a href="https://arxiv.org/html/2609.13141v1#S4.F3">Fig. 3 of the paper</a>.{% endif %}
+  </figcaption>
+</figure>

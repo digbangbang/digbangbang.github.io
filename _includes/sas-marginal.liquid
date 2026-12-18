@@ -1,0 +1,41 @@
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+<figure class="sas-plot" id="marginal" aria-labelledby="marginal-caption">
+  <div class="plot-tools curve-header">
+    <div class="plot-subhead">{% if zh %}预测损失的一阶降幅{% else %}First-order loss reduction{% endif %}</div>
+    <div class="plot-key" aria-live="polite">
+      <span class="key-sas">A <output for="mass-r" id="gain-a">0.80</output></span>
+      <span class="key-reference">B <output for="mass-r" id="gain-b">1.00</output></span>
+    </div>
+  </div>
+  <div class="curve-frame">
+    <div class="gain-plot">
+      {% for tick in (0..3) %}
+        <div class="curve-line" style="bottom:{{ tick | times: 25 }}%"><span>{{ tick | times: 0.5 }}</span></div>
+      {% endfor %}
+      <div class="curve-threshold"></div>
+      <div class="curve-note">{% if zh %}排序反转{% else %}Rank reversal{% endif %}<br><i>r</i> = 2</div>
+      <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="{% if zh %}A 和 B 的一阶收益曲线在 r 等于 2 时相交{% else %}The two marginal gains intersect at r equals 2{% endif %}">
+        <path class="curve-region" fill="var(--ref)"></path>
+        <path class="curve-region" fill="var(--sas)"></path>
+        <path class="curve-stroke" stroke="var(--ref)"></path>
+        <path class="curve-stroke" stroke="var(--sas)"></path>
+      </svg>
+      <div class="curve-cursor">
+        <i class="mass-sas"></i>
+        <i class="mass-ref"></i>
+      </div>
+      <input id="mass-r" type="range" min="-200" max="400" step="1" value="0"
+        aria-label="{% if zh %}已保留上下文的相对权重 r{% else %}Relative weight r of the retained context{% endif %}">
+    </div>
+    <div class="tick-labels"><i>¼</i><i>½</i><i>1</i><i>2</i><i>4</i><i>8</i><i>16</i></div>
+  </div>
+  <div class="curve-control">
+    <label for="mass-r">{% if zh %}已保留上下文的权重{% else %}Retained context weight{% endif %} &nbsp;<i>r</i> = <output id="r-value" for="mass-r">1.00</output></label>
+    <span>{% if zh %}拖动竖线{% else %}Drag the vertical line{% endif %} ↔</span>
+  </div>
+  <figcaption id="marginal-caption">
+    {% if zh %}<b>图 2</b> 解析示例。只改变已保留上下文的相对权重，两个候选块的匹配分数和 value 均固定。横轴为对数刻度。
+    {% else %}<b>Fig. 2</b> Analytical example. Only the weight of the retained context varies. Both candidates keep their scores and values fixed. The horizontal axis is logarithmic.{% endif %}
+  </figcaption>
+</figure>

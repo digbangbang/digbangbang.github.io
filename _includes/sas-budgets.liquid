@@ -1,0 +1,32 @@
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% comment %}Table 2, GPQA-Diamond. Each cell is [SeerAttn-R, SAS]. Use the published SeerAttn-R row at all budgets.{% endcomment %}
+{% assign budgets = '1,024|39.84|50.41|39.43|53.17|45.64|61.14;2,048|49.94|54.86|54.41|58.74|61.68|65.09;4,096|55.40|55.11|60.48|60.42|63.83|65.03' | split: ';' %}
+<figure class="sas-plot" id="budgets">
+  <table aria-describedby="budget-caption">
+    <thead><tr><th scope="col">{% if zh %}Token 预算{% else %}Token budget{% endif %}</th><th scope="col">4B</th><th scope="col">8B</th><th scope="col">14B</th></tr></thead>
+    <tbody>
+      {% for budget in budgets %}
+        {% assign values = budget | split: '|' %}
+        <tr>
+          <th scope="row">{{ values[0] }}</th>
+          {% for i in (1..3) %}
+            {% assign index = i | times: 2 %}
+            {% assign previous = index | minus: 1 %}
+            {% assign delta = values[index] | minus: values[previous] | round: 2 %}
+            {% assign digits = delta | append: '' | split: '.' | last | size %}
+            {% assign shade = delta | abs | times: 1.7 | round: 2 %}
+            <td title="SAS {{ values[index] }}% · SeerAttention-R {{ values[previous] }}%"
+                style="--tone:var({% if delta > 0 %}--sas{% else %}--ref{% endif %});--shade:{{ shade }}%">
+              {% if delta > 0 %}+{% endif %}{{ delta | replace: '-', '−' }}{% if digits == 1 %}0{% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <figcaption id="budget-caption">
+    {% if zh %}<b>表 1</b> GPQA-Diamond 准确率之差，SAS 减去 SeerAttention-R，单位为百分点。使用<a href="https://arxiv.org/html/2609.13141v1#S5.T2">论文表 2</a> 中各档预算的 SeerAttn-R 行。
+    {% else %}<b>Table 1</b> GPQA-Diamond accuracy, SAS minus SeerAttention-R in percentage points. We use the SeerAttn-R row at each budget in <a href="https://arxiv.org/html/2609.13141v1#S5.T2">Table 2 of the paper</a>.{% endif %}
+  </figcaption>
+</figure>

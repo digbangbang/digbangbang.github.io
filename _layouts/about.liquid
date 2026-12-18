@@ -63,11 +63,9 @@ layout: default
       {% include news.liquid limit=true %}
     {% endif %}
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
+    <!-- Blog -->
+    {% if page.latest_posts.enabled and site.posts.size > 0 %}
+      <h2 id="blog">Blog</h2>
       {% include latest_posts.liquid %}
     {% endif %}
 

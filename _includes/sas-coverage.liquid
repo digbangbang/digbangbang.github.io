@@ -1,0 +1,69 @@
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+<figure class="sas-plot" id="coverage" aria-labelledby="coverage-caption">
+  <div class="plot-tools">
+    <div class="plot-key">
+      <span class="key-reference">SeerAttention-R</span>
+      <span class="key-sas">SAS</span>
+    </div>
+    <div class="plot-switch" role="group" aria-label="{% if zh %}选择历史块数{% else %}Historical block budget{% endif %}">
+      <i>K</i>
+      {% for series in site.data.sas.coverage %}
+        <button type="button" aria-pressed="{{ forloop.first }}" data-budget="{{ series.k }}">{{ series.k }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% assign ticks = '60|70|80|90|100' | split: '|' %}
+  {% assign low = ticks | first | plus: 0 %}
+  {% assign range = 100 | minus: low %}
+  {% assign intervals = ticks.size | minus: 1 %}
+  <div aria-live="polite" style="--grid-step:{{ 100.0 | divided_by: intervals }}%">
+    {% for series in site.data.sas.coverage %}
+      <div data-panel="{{ series.k }}" {% unless forloop.first %}hidden{% endunless %}>
+        {% for group in (1..2) %}
+          {% if group == 1 %}
+            {% assign pairs = series.layers %}
+            {% assign labels = 'L4, L10|L16, L22|L28, L34' | split: '|' %}
+          {% else %}
+            {% assign pairs = series.union %}
+            {% assign labels = '8–10K|10–12K|12K+' | split: '|' %}
+          {% endif %}
+          <div class="plot-subhead">
+            {% if group == 1 %}
+              {% if zh %}各层组的注意力覆盖率{% else %}Attention mass by layer group{% endif %}
+            {% else %}
+              {% if zh %}不同上下文长度下的跨层召回率{% else %}Cross-layer recall by context length{% endif %}
+            {% endif %}
+          </div>
+          {% for pair in pairs %}
+            {% assign ref_position = pair[0] | minus: low | times: 100.0 | divided_by: range | round: 4 %}
+            {% assign sas_position = pair[1] | minus: low | times: 100.0 | divided_by: range | round: 4 %}
+            {% assign gap = sas_position | minus: ref_position | abs | round: 4 %}
+            <div class="mass-row">
+              <div class="row-label">{{ labels[forloop.index0] }}</div>
+              <div class="mass-band{% if gap < 2.5 %} near-tie{% endif %}" style="--gap:{{ gap }}%" aria-hidden="true">
+                <svg width="100%" height="100%">
+                  <line x1="{{ ref_position }}%" y1="50%" x2="{{ sas_position }}%" y2="50%"></line>
+                </svg>
+                <i class="mass-ref" style="left:{{ ref_position }}%"></i>
+                <i class="mass-sas" style="left:{{ sas_position }}%"></i>
+              </div>
+              <span class="ref-ink" aria-label="SeerAttention-R {{ pair[0] }}%">{{ pair[0] }}%</span>
+              <span class="sas-ink" aria-label="SAS {{ pair[1] }}%">{{ pair[1] }}%</span>
+            </div>
+          {% endfor %}
+          <div class="mass-scale" aria-hidden="true">
+            <div class="tick-labels">
+              {% for tick in ticks %}<i>{{ tick }}%</i>{% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <figcaption id="coverage-caption">
+    {% if zh %}<b>图 1</b> Qwen3-4B。上图为选中位置在原模型中的注意力权重之和，下图为对原模型各层 Top-K 块并集的召回率。K 是每个 query 选择的历史块数。数据来自<a href="https://arxiv.org/html/2609.13141v1#S6.F5">论文图 5</a>。
+    {% else %}<b>Fig. 1</b> Qwen3-4B. Top, the share of dense attention on the selected tokens. Bottom, recall of the union of the dense model’s Top-K blocks across layers. K is the number of historical blocks per query. <a href="https://arxiv.org/html/2609.13141v1#S6.F5">Paper, Fig. 5</a>{% endif %}
+  </figcaption>
+</figure>
+<script defer src="{{ '/assets/js/sas-figures.js' | relative_url | bust_file_cache }}"></script>

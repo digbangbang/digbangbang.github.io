@@ -1,0 +1,14 @@
+<aside class="sas-update" aria-labelledby="sas-update-label">
+  <div class="update-meta">
+    <span id="sas-update-label">{% if zh %}研究进展{% else %}Research update{% endif %}</span>
+    <a href="https://arxiv.org/abs/2611.37952">arXiv:2611.37952 <span aria-hidden="true">↗</span></a>
+  </div>
+  <a class="update-title" lang="en" href="https://arxiv.org/abs/2611.37952">Native Position Reindexing for Sparse Attention</a>
+  {% if zh %}
+    <p>SAS 既能用于后训练，也适用于<strong>继续预训练</strong>。在这篇新论文中，我们用改进版的 LogGate 联合训练 OLMo-3-7B 和 selector。</p>
+    <p>在另一组内部实验中，我们发现<strong>从零开始预训练 DSA 模型</strong>时，SAS 同样有效。</p>
+  {% else %}
+    <p>SAS works for both post-training and <strong>continued pretraining</strong>. In our new paper, we used a modified version of LogGate to train OLMo-3-7B and its selector jointly.</p>
+    <p>In separate internal experiments, SAS also worked for <strong>DSA pretraining from scratch</strong>.</p>
+  {% endif %}
+</aside>

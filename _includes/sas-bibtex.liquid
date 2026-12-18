@@ -1,0 +1,24 @@
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+<section class="sas-citation" aria-labelledby="bibtex">
+  <h2 id="bibtex">BibTeX</h2>
+  {% for paper in site.data.sas.citations %}
+    {% assign key = paper.name | downcase %}
+    <div class="citation-heading">
+      <div id="{{ key }}-label">
+        {{ paper.name }}
+        <a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv:{{ paper.arxiv }} ↗</a>
+      </div>
+      <button type="button" aria-controls="{{ key }}-bibtex" aria-describedby="{{ key }}-label"
+              data-copied="{% if zh %}已复制{% else %}Copied{% endif %}"
+              data-manual="{% if zh %}已选中，请手动复制{% else %}Selected for manual copy{% endif %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+          <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"></path>
+        </svg>
+        <span aria-live="polite">{% if zh %}复制{% else %}Copy{% endif %}</span>
+      </button>
+    </div>
+    <pre id="{{ key }}-bibtex" aria-labelledby="{{ key }}-label" tabindex="0">{{ paper.bibtex | escape }}</pre>
+  {% endfor %}
+</section>

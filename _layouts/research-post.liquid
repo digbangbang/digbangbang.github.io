@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign zh = false %}
+{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign translation = site.posts | where: 'translation_key', page.translation_key | where_exp: 'p', 'p.lang != page.lang' | first %}
+<article class="research-post">
+  <header>
+    <div class="research-byline">
+      <a href="{{ '/' | relative_url }}" rel="author">{{ site.first_name }} {{ site.last_name }}</a>
+      {% if translation %}
+        <a href="{{ translation.url | relative_url }}" hreflang="{{ translation.lang }}" lang="{{ translation.lang }}" rel="alternate">
+          {% if zh %}English{% else %}中文版{% endif %}
+        </a>
+      {% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    <div class="research-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">
+        {% if zh %}{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}
+      </time>
+      <span>{% if zh %}阅读约 {{ page.minutes }} 分钟{% else %}{{ page.minutes }} min read{% endif %}</span>
+      <a href="{{ page.paper }}">{% if zh %}论文{% else %}Paper{% endif %}</a>
+      <a href="{{ page.code }}">{% if zh %}代码{% else %}Code{% endif %}</a>
+    </div>
+    {% if page.header_note %}
+      {% include {{ page.header_note }} %}
+    {% endif %}
+    {% if page.guide %}
+      <section class="research-guide" aria-labelledby="guide-title">
+        <div id="guide-label">{% if zh %}本文导读{% else %}In this post{% endif %}</div>
+        <p id="guide-title">{{ page.guide.title | escape }}</p>
+        <p>{{ page.guide.summary | escape }}</p>
+      </section>
+    {% endif %}
+  </header>
+  <div class="research-body">{{ content }}</div>
+</article>

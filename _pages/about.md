@@ -39,9 +39,8 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: true
+  limit: 3 # translations of the same article count as one post
 ---
 
 Hello, I'm Zhiwei Li (李志伟). I'm a Ph.D. student at the [Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/), supervised by Prof. [Zhijiang Guo](https://cartus.github.io/). I received my M.Sc. from [Fudan University](https://www.fudan.edu.cn/) and my B.Sc. from [Shanghai University of Finance and Economics](https://www.sufe.edu.cn/).

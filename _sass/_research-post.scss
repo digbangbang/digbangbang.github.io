@@ -1,0 +1,610 @@
+// Long-form posts use the site's palette and a narrower reading column.
+.research-post {
+  --sas: #245ac3;
+  --ref: #b44d27;
+  --paper: var(--global-bg-color);
+  --ink: color-mix(in srgb, var(--global-text-color) 86%, #516783);
+  --rule: color-mix(in srgb, var(--global-text-color) 16%, var(--paper));
+  --faint: color-mix(in srgb, var(--global-text-color) 7%, var(--paper));
+  --body-type: Georgia, "Times New Roman", "Songti SC", serif;
+  --sans-type: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  --muted: color-mix(in srgb, var(--global-text-color) 63%, var(--global-bg-color));
+  html[data-theme="dark"] & {
+    --sas: #89b1ff;
+    --ref: #ffa47f;
+  }
+
+  max-width: 44rem;
+  margin: auto;
+  font: 400 1.18rem/1.72 var(--body-type);
+  color: var(--ink);
+  p, li, strong, em { color: inherit; }
+  a { color: var(--sas); }
+
+  &:lang(zh) {
+    font-family: var(--sans-type);
+    font-size: 1.075rem;
+    line-height: 1.9;
+  }
+
+  header { margin-bottom: 2rem; }
+  .research-meta {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 1.35rem;
+  }
+
+  h1, h2 {
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-family: var(--body-type);
+    font-size: clamp(1.95rem, 4vw, 2.48rem);
+    letter-spacing: -0.03em;
+    margin: 1.5rem 0 1rem;
+  }
+
+  h2 {
+    margin: 2.8rem 0 1rem;
+    font-family: var(--body-type);
+    font-size: 1.55em;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .research-byline, .research-meta, summary {
+    font-family: var(--sans-type);
+  }
+  .research-byline, .research-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.15rem;
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
+
+  .research-byline {
+    justify-content: space-between;
+    font-weight: 550;
+  }
+
+  .research-meta time, .research-meta span, figcaption {
+    color: var(--muted);
+  }
+
+  .research-body {
+    min-width: 0;
+    a { text-underline-offset: 0.18em; }
+    p, ul { margin-bottom: 1.2em; }
+    ul { padding-left: 1.3em; }
+    li { margin: 0.3em 0; }
+
+    /*! purgecss start ignore */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4em 0;
+      max-width: 100%;
+    }
+
+    /*! purgecss end ignore */
+
+    p > code {
+      color: var(--global-theme-color);
+      background: none;
+      padding: 0;
+    }
+
+    pre {
+      padding: 1rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+  }
+
+  table {
+    width: 100%;
+    margin: 1.5rem 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th, td {
+    padding: 0.55rem 0.45rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  thead th {
+    font-weight: 600;
+    border-bottom-color: var(--muted);
+  }
+
+  @media (max-width: 575px) {
+    & { font-size: 1.1rem; }
+    &:lang(zh) { font-size: 1rem; }
+    h2 { font-size: 1.4em; }
+    header { margin-bottom: 1.15rem; }
+    th, td { font-size: 0.8rem; padding: 0.5rem 0.22rem; }
+    .research-meta { font-size: 0.82rem; column-gap: 0.75rem; }
+    /*! purgecss start ignore */
+    .research-body mjx-container[display="true"] { font-size: 100% !important; }
+    /*! purgecss end ignore */
+    .research-body pre { font-size: 0.8rem; }
+  }
+}
+
+// Keep the site footer from obscuring diagrams while reading.
+body:has(.research-post) {
+  padding-bottom: 0;
+  footer.fixed-bottom { position: static; margin-top: 4rem; }
+}
+
+@media (max-width: 355px) {
+  /*! purgecss start ignore */
+  .research-post .research-body mjx-container[display="true"] { font-size: 92% !important; }
+  /*! purgecss end ignore */
+}
+
+@media (max-width: 860px) {
+  /*! purgecss start ignore */
+  body:has(.research-post) #back-to-top { display: none; }
+  /*! purgecss end ignore */
+}
+
+.research-body details {
+  border-block: 1px solid var(--global-divider-color);
+  margin: 1.75rem 0;
+  font-size: 0.95em;
+
+  summary {
+    cursor: pointer;
+    padding: 0.85rem 0;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    display: list-item;
+  }
+}
+
+.sas-update {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.35rem 1.2rem;
+  background: color-mix(in srgb, var(--sas) 6%, var(--paper));
+  border-left: 3px solid var(--sas);
+  color: var(--ink);
+  font: 400 0.98rem/1.6 var(--sans-type);
+
+  .update-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    a { white-space: nowrap; }
+    a span { color: inherit; }
+  }
+  #sas-update-label {
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: var(--sas);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+  .update-title {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--ink);
+    font: 700 1.23rem/1.3 var(--body-type);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    text-underline-offset: 0.16em;
+    &:hover { color: var(--sas); }
+  }
+  p { margin: 0.6rem 0 0; }
+  strong { font-weight: 650; }
+  @media (max-width: 575px) {
+    margin-top: 1.15rem;
+    padding: 0.9rem;
+    font-size: 0.91rem;
+    .update-title { font-size: 1.11rem; }
+    .update-meta { font-size: 0.76rem; column-gap: 0.45rem; }
+    #sas-update-label { font-size: 0.68rem; }
+  }
+}
+
+.research-guide {
+  margin-top: 1.65rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  font: 400 1rem/1.62 var(--sans-type);
+  color: var(--ink);
+
+  #guide-label {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ref);
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: color-mix(in srgb, var(--ref) 42%, var(--paper));
+    }
+  }
+
+  p { margin: 0; }
+  #guide-title {
+    margin: 0.55rem 0;
+    font: 400 1.55rem/1.3 var(--body-type);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 575px) {
+    margin-top: 1.25rem;
+    padding-bottom: 1.15rem;
+    font-size: 0.94rem;
+    #guide-title { font-size: 1.32rem; }
+  }
+}
+
+.research-body .sas-citation {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+
+  h2 { margin: 0 0 1rem; }
+  .citation-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    font: 550 0.98rem/1.5 var(--sans-type);
+    a {
+      margin-left: 0.5rem;
+      font: 400 0.81rem/1.5 var(--sans-type);
+      white-space: nowrap;
+    }
+  }
+  pre + .citation-heading { margin-top: 1.65rem; }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font: 500 0.88rem/1.4 var(--sans-type);
+    padding: 0.45rem 0.72rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    background: var(--paper);
+    color: var(--sas);
+    cursor: pointer;
+
+    &:hover, &:focus-visible { background: var(--faint); }
+    span { color: inherit; }
+  }
+
+  pre {
+    margin: 0;
+    font: 0.84rem/1.65 "SFMono-Regular", Menlo, Consolas, monospace;
+    color: var(--ink);
+    background-color: var(--faint);
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    &:active { cursor: grabbing; }
+  }
+  @media (max-width: 380px) {
+    .citation-heading a { font-size: 0.75rem; margin-left: 0.22rem; }
+    button { padding-inline: 0.45rem; }
+  }
+}
+
+// Shared figure typography and marks. Colors follow the surrounding theme.
+.sas-plot {
+  --number: "SFMono-Regular", Menlo, Consolas, monospace;
+  margin: 2rem 0 2.25rem;
+  break-inside: avoid;
+  font: 400 0.91rem/1.45 var(--sans-type);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+
+  figcaption {
+    padding-top: 0.85rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.89rem;
+    line-height: 1.55;
+    b { color: var(--ink); margin-right: 0.35em; }
+  }
+
+  .plot-tools, .plot-key, .plot-switch, .curve-control {
+    display: flex;
+    gap: 1.3rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .plot-tools, .curve-control { justify-content: space-between; gap: 0.7rem; }
+  .plot-tools { margin-bottom: 1.1rem; }
+  .plot-subhead { color: var(--ink); font-weight: 600; }
+  .plot-key span, .row-label { font-size: 0.93em; }
+  .plot-key span { display: flex; align-items: center; gap: 0.4rem; font-weight: 550; }
+  .plot-key span::before, .mass-sas, .mass-ref {
+    content: "";
+    width: 0.64rem;
+    height: 0.64rem;
+    background: currentColor;
+    display: inline-block;
+  }
+  .key-reference, .mass-ref, .ref-ink { color: var(--ref); }
+  .key-sas, .mass-sas, .sas-ink { color: var(--sas); }
+  .key-raw { color: var(--muted); }
+  .key-sas::before, .mass-sas { border-radius: 50%; }
+  .plot-key .key-reference::before, .mass-ref {
+    background: var(--paper);
+    border: 2px solid currentColor;
+    transform: rotate(45deg) scale(0.9);
+  }
+  .plot-switch {
+    gap: 0;
+    i { font: italic 1.1rem var(--body-type); margin-right: 0.8rem; }
+    button {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid var(--rule);
+      font: 0.9rem var(--number);
+      padding: 0.45rem 0.78rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    button[aria-pressed="true"], button:hover { color: var(--sas); border-color: currentColor; }
+  }
+
+  .tick-labels {
+    display: flex;
+    justify-content: space-between;
+    i {
+      font: normal 0.76rem var(--number);
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      width: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .mass-row, .mass-scale {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) 4.2rem 4.2rem;
+    align-items: center;
+  }
+  .mass-row {
+    height: 2rem;
+    span { text-align: right; font: 0.83rem var(--number); }
+  }
+  .mass-scale + .plot-subhead { margin-top: 1rem; }
+  .plot-subhead + .mass-row { margin-top: 0.42rem; }
+  .mass-band, .mass-scale .tick-labels { margin: 0 1rem; }
+  .mass-scale {
+    height: 1.6rem;
+    .tick-labels { grid-column: 2; }
+  }
+  .mass-band {
+    position: relative;
+    height: 100%;
+    background: linear-gradient(90deg, var(--faint) 1px, transparent 1px) repeat-x 0 0/var(--grid-step) 100%;
+    box-shadow: inset -1px 0 var(--faint);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 0;
+      border-top: 1px solid var(--faint);
+    }
+    i {
+      position: absolute;
+      top: 50%;
+      translate: -50% -50%;
+      width: min(0.64rem, calc(var(--gap) * 0.82));
+      height: auto;
+      aspect-ratio: 1;
+    }
+    svg { position: absolute; inset: 0; display: block; }
+    line { stroke: color-mix(in srgb, var(--ink) 30%, var(--paper)); stroke-width: 2.5; }
+    .mass-sas { box-shadow: 0 0 0 1px var(--paper); }
+
+    // Below one percentage point, use narrow ticks at the true values.
+    &.near-tie i {
+      width: min(0.18rem, calc(var(--gap) * 0.78));
+      height: 0.75rem;
+      transform: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: currentColor;
+    }
+  }
+
+  // Marginal utility at fixed logits. The input covers the entire plot.
+  .curve-header output { min-width: 4ch; font: 1em var(--number); }
+  .curve-frame { margin: 0 1.15rem 0 2.5rem; }
+  .gain-plot { position: relative; height: clamp(12rem, 31vw, 16rem); }
+  .gain-plot svg, .gain-plot input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .gain-plot input {
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .curve-region { opacity: 0.12; }
+  .curve-stroke { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .curve-line {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 1px solid var(--faint);
+    span {
+      position: absolute;
+      right: 100%;
+      margin-right: 0.75rem;
+      top: -0.5rem;
+      font: 0.77rem var(--number);
+      color: var(--muted);
+    }
+  }
+  .curve-line:first-child { border-color: var(--rule); }
+  .curve-note, .curve-threshold {
+    position: absolute;
+    left: 50%;
+    font-size: 0.87rem;
+    color: var(--muted);
+  }
+  .curve-note {
+    z-index: 1;
+    pointer-events: none;
+    width: max-content;
+    max-width: 48%;
+    top: -1px;
+    padding: 0 0.45rem 0.3rem;
+    line-height: 1.35;
+    background: var(--paper);
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .curve-threshold { top: 0; bottom: 0; border-left: 1px dashed var(--muted); }
+  .curve-cursor {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: var(--ink);
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    i { position: absolute; left: -0.31rem; margin-bottom: -0.31rem; }
+  }
+  .gain-plot:has(:focus-visible) { outline: 2px solid var(--sas); outline-offset: 4px; }
+  .curve-frame .tick-labels { padding-top: 0.85rem; }
+  .curve-control {
+    margin: 1.05rem 0 0;
+    font-size: 0.9em;
+    label { margin: 0; }
+    output { color: var(--ink); font: 600 1em var(--number); }
+    span { color: var(--muted); }
+  }
+
+  // Histogram bins share a common x axis and density scale.
+  .density-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); margin-right: 0.65rem; }
+  .density-row .row-label { align-self: end; padding-bottom: 0.35rem; }
+  .density-axis {
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 9.0909%;
+      background: linear-gradient(90deg, var(--faint) 1px, transparent 1px) repeat-x 0 0/20% 100%;
+      border-right: 1px solid var(--faint);
+    }
+    svg { position: relative; width: 100%; height: clamp(4.5rem, 9vw, 6.2rem); display: block; }
+    path { fill: currentColor; fill-opacity: 0.3; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+    .density-raw { color: var(--muted); }
+    .density-softmax { color: var(--sas); }
+    .density-sigmoid { color: var(--ref); }
+  }
+  .density-axis:has(.density-means) { padding-top: 1.6rem; }
+  .density-means {
+    position: absolute;
+    inset: 0;
+    span {
+      position: absolute;
+      top: 0.6rem;
+      transform: translateX(-50%);
+      font: 0.79rem var(--number);
+      background-color: var(--paper);
+      padding: 0 0.2em;
+    }
+    span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 115%;
+      height: clamp(3.8rem, 8.2vw, 5.6rem);
+      border-left: 1px dashed currentColor;
+      opacity: 0.6;
+    }
+  }
+  .density-scale {
+    margin-left: 9.0909%;
+    text-align: center;
+    font-size: 0.91em;
+    .tick-labels { margin: 0.65rem 0; }
+  }
+  &#budgets {
+    table { margin-bottom: 0; }
+    td, th { text-align: center; padding: 0.8em 0.25em; }
+    tr > th:first-child { width: 25%; text-align: left; }
+    td {
+      font-family: var(--number);
+      background: color-mix(in srgb, var(--tone) var(--shade), var(--paper));
+      border-inline: 2px solid var(--paper);
+      border-bottom: 2px solid var(--paper);
+    }
+    figcaption { margin-top: 0; }
+  }
+
+  @media (max-width: 575px) {
+    font-size: 0.83rem;
+    figcaption { font-size: 0.83rem; }
+    .plot-tools, .plot-key { gap: 0.7rem; }
+    .plot-key span { gap: 0.3rem; }
+    .plot-switch i { margin-right: 0.4rem; }
+    .plot-switch button { padding-inline: 0.58rem; font-size: 0.84rem; }
+    .mass-row, .mass-scale { grid-template-columns: 4.3rem minmax(0, 1fr) 3.1rem 3.1rem; }
+    .mass-row span, .tick-labels i { font-size: 0.69rem; }
+    .mass-band, .mass-scale .tick-labels { margin-inline: 0.55rem; }
+    .density-row { grid-template-columns: 4.2rem minmax(0, 1fr); }
+    .density-row .row-label { font-size: 0.78rem; }
+    .density-means span { font-size: 0.69rem; }
+    .curve-note { font-size: 0.77rem; }
+    .curve-control { justify-content: space-between; }
+    .curve-control span { font-size: 0.74rem; }
+  }
+
+  @media (max-width: 495px) {
+    .mass-row {
+      grid-template-columns: 1fr 3.5rem 3.5rem;
+      grid-template-rows: 1.35rem 1.35rem;
+      height: auto;
+    }
+    .mass-band, .mass-scale .tick-labels { grid-column: 1 / -1; margin-inline: 1rem; }
+    .mass-band { grid-row: 2; }
+    .mass-scale { height: 1.25rem; }
+  }
+}
